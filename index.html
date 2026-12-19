@@ -993,8 +993,13 @@
     }
 
     /* ============================================================
-8B. MODAL KAMERA PHOTOBOX & EDITOR TEMA
+8B. MODAL KAMERA PHOTOBOX & EDITOR TEMA (DISEMBUNYIKAN SEMENTARA)
        ============================================================ */
+    #open-photobox-btn[hidden],
+    #pb-overlay[hidden] {
+      display: none !important;
+    }
+
     .pb-overlay {
       position: fixed;
       inset: 0;
@@ -1137,7 +1142,6 @@
       flex: 1;
     }
 
-    /* Kolom kiri: kamera / preview strip */
     .pb-stage-col {
       display: flex;
       flex-direction: column;
@@ -1273,7 +1277,6 @@
       animation: pbFlash 340ms var(--ease) forwards;
     }
 
-    /* Slot thumbnail foto yang sudah diambil */
     .pb-slots {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1366,7 +1369,6 @@
       cursor: not-allowed;
     }
 
-    /* Kolom kanan: editor tema */
     .pb-editor-col {
       display: flex;
       flex-direction: column;
@@ -1577,7 +1579,6 @@
       overflow: hidden;
     }
 
-    /* Posisi, ukuran, skala, dan rotasi dikontrol jalur streamline JS */
     .floating-photo {
       position: absolute;
       top: 0;
@@ -1613,7 +1614,6 @@
       display: block;
     }
 
-    /* Kartu pemutar suara pastel (tinggi dikunci agar tidak memicu reflow) */
     .center-voice-card {
       position: relative;
       z-index: 12;
@@ -1679,7 +1679,6 @@
       outline-offset: 2px;
     }
 
-    /* Equalizer waveform 11 bar vertikal */
     .vp-waveform {
       position: relative;
       z-index: 1;
@@ -1719,7 +1718,6 @@
       animation: vpWave var(--d, 0.88s) ease-in-out var(--dl, 0s) infinite alternate;
     }
 
-    /* Progress bar / scrubber & timestamp */
     .vp-progress-block {
       position: relative;
       z-index: 1;
@@ -1802,7 +1800,6 @@
       letter-spacing: 0.02em;
     }
 
-    /* Baris tombol kontrol bulat */
     .vp-controls {
       position: relative;
       z-index: 1;
@@ -1888,7 +1885,6 @@
       display: block;
     }
 
-    /* Overlay absolut agar pesan error tidak mengubah tinggi card */
     .vp-error {
       position: absolute;
       left: 16px;
@@ -1922,7 +1918,6 @@
       z-index: 12;
     }
 
-    /* Dialog prompt suara sebelum membuka suara & foto */
     .voice-prompt-overlay {
       position: fixed;
       inset: 0;
@@ -1981,7 +1976,6 @@
       min-height: 40px;
     }
 
-    /* Lightbox foto */
     .photo-lightbox {
       position: fixed;
       inset: 0;
@@ -2377,7 +2371,7 @@
     </section>
 
     <!-- ==========================================================
-         TAHAP 2: KUE ULANG TAHUN INTERAKTIF (5 LILIN & PHOTOBOX)
+         TAHAP 2: KUE ULANG TAHUN INTERAKTIF (5 LILIN)
          ========================================================== -->
     <section class="stage-panel panel-cake" aria-label="Kue ulang tahun interaktif">
       <div class="confetti-layer" aria-hidden="true">
@@ -2498,7 +2492,7 @@
           <span class="label-off">Tiup semua lilin</span>
           <span class="label-on">Nyalakan lilin</span>
         </label>
-        <button type="button" class="btn" id="open-photobox-btn">
+        <button type="button" class="btn" id="open-photobox-btn" hidden>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.4-2h5.2l1.4 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9Z"/>
             <circle cx="12" cy="13" r="3.4"/>
@@ -2636,8 +2630,8 @@
     </section>
   </main>
 
-  <!-- Modal Kamera Photobox & Editor Tema -->
-  <div class="pb-overlay" id="pb-overlay" role="dialog" aria-modal="true" aria-labelledby="pb-dialog-title">
+  <!-- Modal Kamera Photobox & Editor Tema (disembunyikan sementara) -->
+  <div class="pb-overlay" id="pb-overlay" role="dialog" aria-modal="true" aria-labelledby="pb-dialog-title" hidden>
     <div class="pb-dialog glass-surface">
       <div class="pb-header">
         <div class="pb-title-group">
@@ -2658,7 +2652,6 @@
       </div>
 
       <div class="pb-body">
-        <!-- Kolom kiri: viewport kamera / hasil strip & kontrol foto -->
         <div class="pb-stage-col">
           <div class="pb-viewport" id="pb-viewport">
             <video id="pb-video" class="pb-video is-mirrored" autoplay playsinline muted></video>
@@ -2702,7 +2695,6 @@
           <input type="file" id="pb-slot-file-input" class="sr-control" accept="image/*">
         </div>
 
-        <!-- Kolom kanan: editor tema photobox -->
         <aside class="pb-editor-col" aria-label="Pengaturan tema photobox">
           <div class="pb-group">
             <span class="pb-label">Tema Frame</span>
@@ -2929,14 +2921,14 @@
 
       const state = {
         isOpen: false,
-        viewMode: "camera", // "camera" | "result"
+        viewMode: "camera",
         stream: null,
         facingMode: "user",
         mirror: true,
         capturing: false,
         cancelCapture: false,
         timerSec: 3,
-        layout: "3", // "3" | "4" | "2x2"
+        layout: "3",
         theme: "pastel",
         bgColor: THEMES.pastel.bg,
         textColor: THEMES.pastel.text,
@@ -2949,8 +2941,8 @@
         caption: captionInput.value,
         showDate: showDateInput.checked,
         dateText: dateInput.value,
-        photos: [null, null, null, null], // raw offscreen canvases
-        thumbs: [null, null, null, null], // dataURL cache untuk thumbnail slot
+        photos: [null, null, null, null],
+        thumbs: [null, null, null, null],
         replaceSlotIndex: -1
       };
 
@@ -3399,14 +3391,11 @@
         const ctx = stripCanvas.getContext("2d");
         const darkBg = isDarkColor(state.bgColor);
 
-        // Latar frame
         ctx.fillStyle = state.bgColor;
         ctx.fillRect(0, 0, cw, ch);
 
-        // Pola halus
         drawPattern(ctx, cw, ch, darkBg);
 
-        // Pita atas tema preset
         if (state.ribbon && state.ribbon.length) {
           const segW = cw / state.ribbon.length;
           state.ribbon.forEach((col, i) => {
@@ -3415,12 +3404,10 @@
           });
         }
 
-        // Border luar halus
         ctx.strokeStyle = darkBg ? "rgba(255,255,255,0.14)" : "rgba(44,33,38,0.12)";
         ctx.lineWidth = 2;
         ctx.strokeRect(1, 1, cw - 2, ch - 2);
 
-        // Gambar setiap slot foto
         for (let i = 0; i < total; i += 1) {
           const col = i % cols;
           const row = Math.floor(i / cols);
@@ -3455,7 +3442,6 @@
           }
         }
 
-        // Teks bawah & tanggal
         const footerTop = ribbonH + pad + rows * slotH + (rows - 1) * gap;
         const caption = (state.caption || "").trim();
         const dateStr = (state.dateText || "").trim();
@@ -3465,7 +3451,6 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        // Garis tipis pemisah footer
         ctx.strokeStyle = rgba(state.textColor, 0.16);
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -3513,17 +3498,13 @@
         const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
         if (!files.length) return;
         const total = slotCount();
-        let startIdx = 0;
-        if (filledCount() < total) {
-          startIdx = 0;
-        }
         let added = 0;
         for (let i = 0; i < files.length && i < total; i += 1) {
           try {
             const img = await loadFileToImage(files[i]);
             const off = saveFrameFromSource(img, false);
             if (off) {
-              setSlotPhoto(startIdx + i, off);
+              setSlotPhoto(i, off);
               added += 1;
             }
           } catch {
@@ -3586,6 +3567,7 @@
       }
 
       function openPhotobox() {
+        if (openBtn.hidden || overlay.hidden) return;
         state.isOpen = true;
         overlay.classList.add("is-open");
         renderSlots();
@@ -3614,7 +3596,6 @@
         });
       }
 
-      // Event modal & tombol utama
       openBtn.addEventListener("click", openPhotobox);
       closeBtn.addEventListener("click", closePhotobox);
       overlay.addEventListener("click", (e) => {
@@ -3681,7 +3662,6 @@
         if (state.isOpen) startCamera();
       });
 
-      // Editor tema preset
       document.querySelectorAll("#pb-theme-grid .pb-theme-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const key = btn.getAttribute("data-theme");
@@ -3699,7 +3679,6 @@
         });
       });
 
-      // Warna kustom
       colorBgInput.addEventListener("input", () => {
         state.theme = "custom";
         state.bgColor = colorBgInput.value;
@@ -3713,7 +3692,6 @@
         renderStrip();
       });
 
-      // Filter
       document.querySelectorAll("#pb-filter-row .pb-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.filter = btn.getAttribute("data-filter") || "normal";
@@ -3723,7 +3701,6 @@
         });
       });
 
-      // Layout
       document.querySelectorAll("#pb-layout-row .pb-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           if (state.capturing) return;
@@ -3735,7 +3712,6 @@
         });
       });
 
-      // Timer
       document.querySelectorAll("#pb-timer-row .pb-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.timerSec = Number(btn.getAttribute("data-timer")) || 0;
@@ -3743,7 +3719,6 @@
         });
       });
 
-      // Pola
       document.querySelectorAll("#pb-pattern-row .pb-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.pattern = btn.getAttribute("data-pattern") || "solid";
@@ -3752,7 +3727,6 @@
         });
       });
 
-      // Sudut foto
       document.querySelectorAll("#pb-radius-row .pb-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.radius = Number(btn.getAttribute("data-radius")) || 0;
@@ -3761,7 +3735,6 @@
         });
       });
 
-      // Font & teks footer
       document.querySelectorAll("#pb-font-row .pb-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.font = btn.getAttribute("data-font") || "serif";
@@ -3791,7 +3764,6 @@
        PEMUTAR SUARA (GANTI REKAMAN HALUS TANPA RESET UI / LAYOUT)
        ============================================================ */
     (() => {
-      // EDIT: Daftar rekaman suara
       const TRACKS = [
         { title: "Pembuka", src: "assets/voice/me.mp3" },
         { title: "Rekaman 1", src: "assets/voice/1.mp3" },
@@ -4058,7 +4030,6 @@
         return c * c * c * (c * (c * 6 - 15) + 10);
       }
 
-      // 0 = jauh di atas/bawah card, 1 = sejajar penuh dengan card
       function cardDeflection(yTop, h, obs) {
         const yBottom = yTop + h;
         if (yBottom > obs.top && yTop < obs.bottom) return 1;
@@ -4151,14 +4122,12 @@
           const speedsLeft = [26, 33, 29];
           const speedsRight = [31, 25, 34];
 
-          // Urutan dari luar (0) ke dalam (maxPerSide - 1) untuk tiap sisi
           for (const side of [-1, 1]) {
             for (let k = 0; k < maxPerSide; k++) {
               const distFromEdge = edgePad + outerMargin + maxW * 0.5 + k * (maxW + laneGap);
               const corridorCenter = side < 0 ? distFromEdge : vw - distFromEdge;
               let openCenter = corridorCenter;
 
-              // Hanya jalur paling dalam yang meluncur masuk di atas/bawah card
               if (k === maxPerSide - 1 && obs.valid) {
                 const targetOpen = side < 0
                   ? Math.min(centerX - maxW * 0.5 - innerOpenHalfGap, corridorCenter + maxCurve)
@@ -4187,7 +4156,6 @@
             }
           }
         } else {
-          // Layar sempit / mobile: 2 jalur utama yang mengitar rapi lewat sisi luar card
           narrowMode = true;
           rampDist = Math.max(115, Math.round(maxH * 1.25));
 
@@ -4233,7 +4201,6 @@
         const targetHover = item.hovered ? 1 : 0;
         item.hoverAmt += (targetHover - item.hoverAmt) * (1 - Math.exp(-10 * dt));
 
-        // Pada layar sempit, perkecil & lembutkan sedikit saat mengitari tepi card
         const bypassScale = narrowMode ? (1 - 0.14 * t) : 1;
         const scale = bypassScale + item.hoverAmt * 0.08;
 
@@ -4317,7 +4284,6 @@
         items.forEach(hideItem);
         bindEvents();
 
-        // Sebar foto awal merata di tiap jalur (tanpa tumpang tindih, offset acak halus)
         lanes.forEach((lane, laneIdx) => {
           let cursorY = 16 + ((laneIdx * 73) % 150) - 70;
           while (cursorY < H + 30 && waitingQueue.length > 0) {
@@ -4354,7 +4320,6 @@
         const curH = field.clientHeight || window.innerHeight;
         const obs = readObstacle(curW);
 
-        // Hanya reset jalur saat ukuran viewport berubah signifikan atau card baru terbaca
         if (
           !initialized ||
           (!lastObs.valid && obs.valid) ||
@@ -4366,33 +4331,28 @@
           return;
         }
 
-        // Perubahan kecil pada tinggi layar atau bounds card diikuti mulus tanpa reset
         H = curH;
         lastObs = obs;
 
         for (let i = 0; i < lanes.length; i++) {
           const lane = lanes[i];
 
-          // Hover memperlambat seluruh jalur bersama-sama agar jarak vertikal tetap utuh
           const targetMul = lane.hoveredCount > 0 ? 0 : 1;
           lane.speedMul += (targetMul - lane.speedMul) * (1 - Math.exp(-7.5 * dt));
           const dy = lane.baseSpeed * lane.speedMul * dt;
 
-          // Geser seluruh foto dalam jalur dengan kecepatan seragam
           for (let j = 0; j < lane.active.length; j++) {
             const item = lane.active[j];
             item.y -= dy;
             computePose(item, lane, obs, dt);
           }
 
-          // Keluarkan foto yang sudah lewat tepi atas ke antrean belakang
           while (lane.active.length > 0 && lane.active[0].y + lane.active[0].h < -36) {
             const done = lane.active.shift();
             hideItem(done);
             waitingQueue.push(done);
           }
 
-          // Masukkan foto baru dari antrean hanya saat slot bawah sudah benar-benar kosong
           if (waitingQueue.length > 0) {
             const tail = lane.active[lane.active.length - 1];
             const ready = !tail || (tail.y + tail.h + lane.vGap <= H + 28);
