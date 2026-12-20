@@ -273,6 +273,8 @@
 
     .stage-panel {
       grid-area: 1 / 1;
+      position: relative;
+      z-index: 0;
       width: 100%;
       height: 100%;
       display: flex;
@@ -297,6 +299,7 @@
     #stage-1:checked ~ .stage-wrap .panel-letter,
     #stage-2:checked ~ .stage-wrap .panel-cake,
     #stage-3:checked ~ .stage-wrap .panel-memories {
+      z-index: 2;
       opacity: 1;
       transform: translateY(0);
       visibility: visible;
@@ -305,6 +308,11 @@
         opacity 520ms var(--ease-soft) 80ms,
         transform 520ms var(--ease-soft) 80ms,
         visibility 0s;
+    }
+
+    #stage-3:not(:checked) ~ .stage-wrap .panel-memories,
+    #stage-3:not(:checked) ~ .stage-wrap .panel-memories * {
+      pointer-events: none !important;
     }
 
     /* ============================================================
@@ -2605,8 +2613,29 @@
 
     /* Galeri, pemutar suara & modal */
     .floating-photo {
-      transition: border-color 480ms var(--ease-soft), box-shadow 560ms var(--ease-soft);
+      pointer-events: none;
+      transition:
+        border-color 480ms var(--ease-soft),
+        box-shadow 560ms var(--ease-soft),
+        visibility 0s linear 950ms;
     }
+
+    #stage-3:checked ~ .stage-wrap .floating-photo.is-visible {
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        border-color 480ms var(--ease-soft),
+        box-shadow 560ms var(--ease-soft),
+        visibility 0s;
+    }
+
+    /* Lightbox hanya boleh tampil saat berada di tahap 3 */
+    #stage-3:not(:checked) ~ .photo-lightbox {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     .vp-bar {
       transition: opacity 420ms var(--ease-soft);
     }
@@ -2682,9 +2711,13 @@
         position: static;
         width: 100% !important;
         height: auto !important;
-        visibility: visible !important;
         opacity: 1 !important;
         transform: none !important;
+      }
+
+      #stage-3:checked ~ .stage-wrap .floating-photo {
+        visibility: visible;
+        pointer-events: auto;
       }
 
       .photo-field {
@@ -4800,15 +4833,12 @@
         item.hovered = false;
         item.hoverAmt = 0;
         item.hasPrevX = false;
-        item.el.classList.remove("is-hovered");
-        item.el.style.visibility = "hidden";
+        item.el.classList.remove("is-hovered", "is-visible");
         item.el.style.opacity = "0";
-        item.el.style.pointerEvents = "none";
       }
 
       function showItem(item) {
-        item.el.style.visibility = "visible";
-        item.el.style.pointerEvents = "auto";
+        item.el.classList.add("is-visible");
       }
 
       function buildLanes(vw, vh, obs) {
@@ -5133,6 +5163,7 @@
             requestAnimationFrame(startLoop);
           } else {
             stopLoop();
+            if (lbNone) lbNone.checked = true;
           }
         });
       });
