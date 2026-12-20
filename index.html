@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <!-- EDIT: Judul tab browser -->
-  <title>Happy Birthday — Dea Saskia Afani Ramlan</title>
+  <title>For My Love</title>
 
   <!-- Favicon hati SVG mandiri -->
   <link
@@ -1534,7 +1534,7 @@
     }
 
     /* ============================================================
-9. TAHAP 3: PEMUTAR SUARA (PASTEL GLASS) & FOTO JALUR HALUS
+9. TAHAP 3: PEMUTAR SUARA 3D FLIP (SISI DEPAN & KOTAK HADIAH RAHASIA)
        ============================================================ */
     .panel-memories {
       position: relative;
@@ -1614,17 +1614,345 @@
       display: block;
     }
 
-    .center-voice-card {
+    /* Wadah 3D Flip tanpa petunjuk visual */
+    .voice-card-scene {
       position: relative;
       z-index: 12;
       width: min(90vw, 356px);
-      padding: 22px 24px 28px;
+      margin-top: 20px;
+      perspective: 1200px;
+    }
+
+    .voice-card-inner {
+      position: relative;
+      width: 100%;
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .voice-card-scene.is-flipped .voice-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      grid-area: 1 / 1;
+      width: 100%;
       border-radius: 24px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .center-voice-card {
+      position: relative;
+      width: 100%;
+      padding: 22px 24px 28px;
       display: flex;
       flex-direction: column;
       gap: 18px;
       color: var(--color-ink);
-      margin-top: 20px;
+    }
+
+    .gift-card-back {
+      position: relative;
+      transform: rotateY(180deg);
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--color-ink);
+      overflow: hidden;
+    }
+
+    .gift-back-head {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gift-back-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+
+    .gift-flip-back {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(44, 33, 38, 0.14);
+      background-color: rgba(255, 253, 247, 0.72);
+      color: var(--color-ink-soft);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 220ms var(--ease), color 220ms var(--ease);
+    }
+
+    .gift-flip-back:hover {
+      background-color: var(--color-lavender);
+      color: var(--color-ink);
+    }
+
+    .gift-box-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      width: 100%;
+      min-height: 188px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Kotak Hadiah Interaktif */
+    .gift-box-btn {
+      position: relative;
+      width: 132px;
+      height: 120px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: block;
+      padding: 0;
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms var(--ease-soft);
+    }
+
+    .gift-box-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .gift-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      transform: translateX(-50%) scale(0.4);
+      background: radial-gradient(circle, rgba(246, 183, 86, 0.52) 0%, rgba(255, 209, 220, 0.25) 50%, transparent 74%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), opacity 700ms var(--ease-soft);
+    }
+
+    .gift-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 116px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(44, 33, 38, 0.14);
+      transform: translateX(-50%);
+      transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms var(--ease);
+    }
+
+    .gift-base {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      width: 104px;
+      height: 70px;
+      transform: translateX(-50%);
+      border-radius: 6px 6px 12px 12px;
+      background: linear-gradient(180deg, #FFE0E8 0%, #F7C3D1 100%);
+      border: 1px solid rgba(142, 59, 86, 0.22);
+      box-shadow: inset 0 -6px 14px rgba(142, 59, 86, 0.08);
+      overflow: hidden;
+    }
+
+    .gift-ribbon-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #A44462 0%, #C94A6A 50%, #983A57 100%);
+    }
+
+    .gift-lid {
+      position: absolute;
+      left: 50%;
+      bottom: 72px;
+      width: 118px;
+      height: 24px;
+      transform: translateX(-50%);
+      border-radius: 7px;
+      background: linear-gradient(180deg, #FFF0F4 0%, #FFD1DC 100%);
+      border: 1px solid rgba(142, 59, 86, 0.24);
+      box-shadow: 0 4px 10px rgba(44, 33, 38, 0.12);
+      transform-origin: left bottom;
+      transition: transform 880ms cubic-bezier(0.22, 1, 0.36, 1), opacity 650ms var(--ease-soft) 120ms;
+      z-index: 3;
+    }
+
+    .gift-lid-ribbon {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #A44462 0%, #C94A6A 50%, #983A57 100%);
+    }
+
+    .gift-bow {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      width: 48px;
+      height: 22px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .gift-bow::before,
+    .gift-bow::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 24px;
+      height: 18px;
+      border-radius: 50% 50% 10% 50%;
+      border: 4px solid #C94A6A;
+      background: rgba(255, 209, 220, 0.45);
+    }
+
+    .gift-bow::before {
+      left: 0;
+      transform: rotate(-18deg);
+    }
+
+    .gift-bow::after {
+      right: 0;
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(18deg);
+    }
+
+    .gift-bow-knot {
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      background: #8E3B56;
+      z-index: 2;
+    }
+
+    /* Isi Hadiah (Link terbungkus rapi) */
+    .gift-reveal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(100%, 268px);
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255, 253, 247, 0.94);
+      border: 1px solid rgba(142, 59, 86, 0.2);
+      box-shadow: 0 12px 28px rgba(44, 33, 38, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, -20%) scale(0.76);
+      transition:
+        transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+        opacity 620ms var(--ease-soft) 240ms,
+        visibility 0s linear 240ms;
+      z-index: 4;
+    }
+
+    .gift-reveal-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--color-pink);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.02em;
+    }
+
+    .gift-reveal-title {
+      font-family: var(--font-serif);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--color-ink);
+      line-height: 1.25;
+    }
+
+    .gift-reveal-sub {
+      font-size: 0.75rem;
+      color: var(--color-ink-soft);
+      line-height: 1.4;
+    }
+
+    .gift-open-link {
+      text-decoration: none;
+      min-height: 38px;
+      padding: 0 18px;
+      font-size: 0.8125rem;
+    }
+
+    .gift-hint {
+      position: relative;
+      z-index: 2;
+      font-size: 0.75rem;
+      color: var(--color-ink-soft);
+      min-height: 1.3em;
+      transition: opacity 400ms var(--ease);
+    }
+
+    /* State saat kotak hadiah terbuka */
+    .gift-card-back.is-gift-open .gift-lid {
+      transform: translate(-64%, -68px) rotate(-28deg);
+      opacity: 0;
+    }
+
+    .gift-card-back.is-gift-open .gift-box-btn {
+      transform: translateY(18px) scale(0.86);
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    .gift-card-back.is-gift-open .gift-glow {
+      opacity: 1;
+      transform: translateX(-50%) scale(1.25);
+    }
+
+    .gift-card-back.is-gift-open .gift-shadow {
+      opacity: 0.4;
+      transform: translateX(-50%) scale(0.8);
+    }
+
+    .gift-card-back.is-gift-open .gift-reveal {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+      transition:
+        transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 240ms,
+        opacity 620ms var(--ease-soft) 240ms,
+        visibility 0s;
+    }
+
+    .gift-card-back.is-gift-open .gift-hint {
+      opacity: 0;
     }
 
     .vp-top {
@@ -2136,8 +2464,11 @@
         flex: 1;
       }
 
-      .center-voice-card {
+      .voice-card-scene {
         width: min(90vw, 316px);
+      }
+
+      .center-voice-card {
         padding: 20px 18px 26px;
         gap: 16px;
       }
@@ -2182,6 +2513,157 @@
         width: 52px;
         height: 52px;
       }
+    }
+
+    /* ============================================================
+       OVERRIDE: ANIMASI ROMANTIS (LAMBAT & LEMBUT) + WAVEFORM AUDIO
+       ============================================================ */
+    :root {
+      --ease: cubic-bezier(0.37, 0, 0.63, 1);
+      --ease-soft: cubic-bezier(0.33, 0.9, 0.42, 1);
+    }
+
+    .btn {
+      transition:
+        background-color 360ms var(--ease),
+        border-color 360ms var(--ease),
+        color 360ms var(--ease),
+        opacity 360ms var(--ease),
+        transform 260ms var(--ease-soft);
+    }
+
+    /* Transisi antar tahap */
+    .stage-panel {
+      transform: translateY(20px);
+      transition:
+        opacity 950ms var(--ease-soft),
+        transform 1050ms var(--ease-soft),
+        visibility 0s linear 950ms;
+    }
+
+    #stage-1:checked ~ .stage-wrap .panel-letter,
+    #stage-2:checked ~ .stage-wrap .panel-cake,
+    #stage-3:checked ~ .stage-wrap .panel-memories {
+      transition:
+        opacity 1150ms var(--ease-soft) 200ms,
+        transform 1250ms var(--ease-soft) 200ms,
+        visibility 0s;
+    }
+
+    /* Amplop 3D & lembar surat */
+    .letter-intro {
+      transition: opacity 700ms var(--ease-soft), transform 700ms var(--ease-soft);
+    }
+    .envelope-scene {
+      transition: transform 780ms var(--ease-soft), opacity 820ms var(--ease-soft);
+    }
+    .env-peek {
+      transition: transform 980ms var(--ease-soft);
+    }
+    .env-flap {
+      transition: transform 1350ms var(--ease-soft), z-index 0s linear 560ms;
+    }
+    .env-seal {
+      transition: transform 620ms var(--ease-soft), opacity 580ms var(--ease-soft);
+    }
+    .env-actions {
+      transition: opacity 600ms var(--ease-soft);
+    }
+    .letter-sheet-wrap {
+      transition:
+        opacity 780ms var(--ease-soft),
+        visibility 0s linear 780ms;
+    }
+    #stage-1:checked ~ #env-open:checked ~ .stage-wrap .letter-sheet-wrap {
+      transition:
+        opacity 980ms var(--ease-soft) 650ms,
+        visibility 0s;
+    }
+    .letter-sheet {
+      transform: translateY(28px) scale(0.97);
+      transition: transform 1150ms var(--ease-soft) 650ms;
+    }
+
+    /* Api lilin, asap & konfeti */
+    .flame-wrap {
+      transition: opacity 580ms var(--ease-soft), transform 680ms var(--ease-soft);
+    }
+    .flame {
+      animation-duration: 2.6s;
+    }
+    #c1:checked ~ .stage-wrap .candle-1 .smoke,
+    #c2:checked ~ .stage-wrap .candle-2 .smoke,
+    #c3:checked ~ .stage-wrap .candle-3 .smoke,
+    #c4:checked ~ .stage-wrap .candle-4 .smoke,
+    #c5:checked ~ .stage-wrap .candle-5 .smoke,
+    #blow-all:checked ~ .stage-wrap .smoke {
+      animation: smokeRise 2900ms var(--ease-soft) forwards;
+    }
+    .confetti-layer {
+      transition: opacity 650ms var(--ease-soft);
+    }
+
+    /* Galeri, pemutar suara & modal */
+    .floating-photo {
+      transition: border-color 480ms var(--ease-soft), box-shadow 560ms var(--ease-soft);
+    }
+    .vp-bar {
+      transition: opacity 420ms var(--ease-soft);
+    }
+    .center-voice-card.is-playing .vp-bar {
+      animation-duration: 1.9s; /* fallback saat mode file:// */
+    }
+    .center-voice-card.is-audio-reactive .vp-bar {
+      height: 100%;
+      transition: none;
+    }
+    .center-voice-card.is-audio-reactive.is-playing .vp-bar {
+      animation: none;
+    }
+    .vp-seek-fill {
+      transition: width 140ms linear;
+    }
+    .vp-seek-fill::after {
+      transition: transform 320ms var(--ease-soft);
+    }
+    .vp-btn {
+      transition:
+        background 340ms var(--ease-soft),
+        border-color 340ms var(--ease-soft),
+        color 340ms var(--ease-soft),
+        box-shadow 340ms var(--ease-soft),
+        transform 260ms var(--ease-soft);
+    }
+    .vp-error {
+      transition: opacity 420ms var(--ease-soft);
+    }
+    .voice-prompt-overlay {
+      transition: opacity 680ms var(--ease-soft), visibility 0s linear 680ms;
+    }
+    #stage-3:checked ~ #voice-prompt-ok:not(:checked) ~ .voice-prompt-overlay {
+      transition: opacity 780ms var(--ease-soft) 480ms, visibility 0s;
+    }
+    .photo-lightbox {
+      transition: opacity 560ms var(--ease-soft), visibility 0s linear 560ms;
+    }
+    #lb-none:not(:checked) ~ .photo-lightbox {
+      transition: opacity 580ms var(--ease-soft), visibility 0s;
+    }
+    .lightbox-content {
+      transform: scale(0.96) translateY(8px);
+      transition: transform 680ms var(--ease-soft);
+    }
+    #lb-none:not(:checked) ~ .photo-lightbox .lightbox-content {
+      transform: scale(1) translateY(0);
+    }
+    .pb-overlay {
+      transition: opacity 520ms var(--ease-soft), visibility 0s linear 520ms;
+    }
+    .pb-overlay.is-open {
+      transition: opacity 580ms var(--ease-soft), visibility 0s;
+    }
+    .pb-dialog {
+      transition: transform 640ms var(--ease-soft);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2309,10 +2791,6 @@
         </div>
       </label>
 
-      <div class="env-actions">
-
-      </div>
-
       <!-- Lembar surat muncul setelah amplop dibuka -->
       <div class="letter-sheet-wrap">
         <article class="letter-sheet">
@@ -2331,7 +2809,7 @@
 
             <!-- EDIT: Isi lengkap ucapan -->
             <header>
-              <h2 class="letter-title">Happy Birthday, Dera</h2>
+              <h2 class="letter-title">Happy Birthday,</h2>
               <p class="letter-subtitle">Selamat ulang tahun yang ke-19 ya sayang</p>
             </header>
 
@@ -2342,23 +2820,10 @@
               <p>
                 Semoga di usia yang baru ini kamu selalu diberi kesehatan, ketenangan hati, dan kebahagiaan yang tidak pernah putus. Semoga semua hal baik yang selama ini kamu usahakan dan doakan diam-diam, satu per satu menemukan jalannya menjadi nyata.
               </p>
-              <p>
-                Di tahun yang baru ini, semoga kita tumbuh menjadi lebih sabar, lebih saling mengerti, dan tetap memilih untuk menggenggam tangan satu sama lain, apa pun cerita yang menanti di depan sana.
-              </p>
-              <p>
-                Terima kasih sudah menjadi rumah paling tenang untukku. Ayo kita tulis halaman baru kita.
-              </p>
-
-              <div class="letter-divider">12 September 2025 · Roblox</div>
-
-              <p>
-                Dan terimakasih sudah menemani ku sejauh ini. Aku masih ingat jelas pertemuan kita yang terasa seperti kebetulan itu. Awalnya, aku cuma iseng main Roblox lagi setelah sekian lama vakum. Tapi dari sekian banyak kemungkinan dan orang yang bisa aku temui di sana, semesta malah mempertemukan aku dengan kamu.
-              </p>
             </div>
 
             <!-- EDIT: Penutup & nama pengirim -->
             <footer class="letter-signoff">
-              <span class="letter-signoff-q">Terimakasih ya sayang?</span>
               <span class="letter-signoff-from">— Fiqar</span>
             </footer>
 
@@ -2375,31 +2840,31 @@
          ========================================================== -->
     <section class="stage-panel panel-cake" aria-label="Kue ulang tahun interaktif">
       <div class="confetti-layer" aria-hidden="true">
-        <span class="confetti-piece" style="--x: 6%; --cc: #FFD1DC; --cx: 18px; --cr: 420deg; --cd: 3.1s; --cdl: 0s;"></span>
-        <span class="confetti-piece" style="--x: 12%; --cc: #E6E6FA; --cx: -16px; --cr: -360deg; --cd: 3.5s; --cdl: 0.1s;"></span>
-        <span class="confetti-piece" style="--x: 18%; --cc: #D1F2EB; --cx: 22px; --cr: 520deg; --cd: 2.9s; --cdl: 0.2s;"></span>
-        <span class="confetti-piece" style="--x: 24%; --cc: #F6B756; --cx: -20px; --cr: -420deg; --cd: 3.4s; --cdl: 0.05s;"></span>
-        <span class="confetti-piece" style="--x: 31%; --cc: #C94A6A; --cx: 14px; --cr: 460deg; --cd: 3.2s; --cdl: 0.18s; --cw: 7px; --ch: 7px;"></span>
-        <span class="confetti-piece" style="--x: 38%; --cc: #FFD1DC; --cx: -12px; --cr: -510deg; --cd: 3.6s; --cdl: 0.25s;"></span>
-        <span class="confetti-piece" style="--x: 45%; --cc: #D1F2EB; --cx: 28px; --cr: 390deg; --cd: 3s; --cdl: 0.12s;"></span>
-        <span class="confetti-piece" style="--x: 52%; --cc: #E6E6FA; --cx: -24px; --cr: -440deg; --cd: 3.4s; --cdl: 0.08s; --cw: 9px; --ch: 9px;"></span>
-        <span class="confetti-piece" style="--x: 59%; --cc: #F6B756; --cx: 18px; --cr: 480deg; --cd: 3.1s; --cdl: 0.22s;"></span>
-        <span class="confetti-piece" style="--x: 66%; --cc: #FFD1DC; --cx: -18px; --cr: -380deg; --cd: 3.7s; --cdl: 0.04s;"></span>
-        <span class="confetti-piece" style="--x: 72%; --cc: #C94A6A; --cx: 20px; --cr: 540deg; --cd: 2.8s; --cdl: 0.15s;"></span>
-        <span class="confetti-piece" style="--x: 79%; --cc: #D1F2EB; --cx: -14px; --cr: -460deg; --cd: 3.3s; --cdl: 0.28s; --cw: 8px; --ch: 8px;"></span>
-        <span class="confetti-piece" style="--x: 85%; --cc: #E6E6FA; --cx: 16px; --cr: 410deg; --cd: 3.5s; --cdl: 0.14s;"></span>
-        <span class="confetti-piece" style="--x: 92%; --cc: #FFD1DC; --cx: -22px; --cr: -500deg; --cd: 3.1s; --cdl: 0.2s;"></span>
-        <span class="confetti-piece" style="--x: 20%; --cc: #C94A6A; --cx: 24px; --cr: 470deg; --cd: 3.8s; --cdl: 0.35s;"></span>
-        <span class="confetti-piece" style="--x: 41%; --cc: #F6B756; --cx: -20px; --cr: -410deg; --cd: 3.3s; --cdl: 0.4s;"></span>
-        <span class="confetti-piece" style="--x: 62%; --cc: #D1F2EB; --cx: 22px; --cr: 490deg; --cd: 3.6s; --cdl: 0.32s;"></span>
-        <span class="confetti-piece" style="--x: 82%; --cc: #F6B756; --cx: -16px; --cr: -430deg; --cd: 3.2s; --cdl: 0.45s;"></span>
+        <span class="confetti-piece" style="--x: 6%; --cc: #FFD1DC; --cx: 18px; --cr: 260deg; --cd: 5.8s; --cdl: 0s;"></span>
+        <span class="confetti-piece" style="--x: 12%; --cc: #E6E6FA; --cx: -16px; --cr: -240deg; --cd: 6.4s; --cdl: 0.2s;"></span>
+        <span class="confetti-piece" style="--x: 18%; --cc: #D1F2EB; --cx: 22px; --cr: 310deg; --cd: 5.5s; --cdl: 0.4s;"></span>
+        <span class="confetti-piece" style="--x: 24%; --cc: #F6B756; --cx: -20px; --cr: -270deg; --cd: 6.3s; --cdl: 0.1s;"></span>
+        <span class="confetti-piece" style="--x: 31%; --cc: #C94A6A; --cx: 14px; --cr: 280deg; --cd: 6s; --cdl: 0.35s; --cw: 7px; --ch: 7px;"></span>
+        <span class="confetti-piece" style="--x: 38%; --cc: #FFD1DC; --cx: -12px; --cr: -300deg; --cd: 6.7s; --cdl: 0.5s;"></span>
+        <span class="confetti-piece" style="--x: 45%; --cc: #D1F2EB; --cx: 28px; --cr: 250deg; --cd: 5.6s; --cdl: 0.24s;"></span>
+        <span class="confetti-piece" style="--x: 52%; --cc: #E6E6FA; --cx: -24px; --cr: -260deg; --cd: 6.4s; --cdl: 0.16s; --cw: 9px; --ch: 9px;"></span>
+        <span class="confetti-piece" style="--x: 59%; --cc: #F6B756; --cx: 18px; --cr: 290deg; --cd: 5.9s; --cdl: 0.42s;"></span>
+        <span class="confetti-piece" style="--x: 66%; --cc: #FFD1DC; --cx: -18px; --cr: -250deg; --cd: 6.9s; --cdl: 0.08s;"></span>
+        <span class="confetti-piece" style="--x: 72%; --cc: #C94A6A; --cx: 20px; --cr: 320deg; --cd: 5.4s; --cdl: 0.3s;"></span>
+        <span class="confetti-piece" style="--x: 79%; --cc: #D1F2EB; --cx: -14px; --cr: -280deg; --cd: 6.2s; --cdl: 0.55s; --cw: 8px; --ch: 8px;"></span>
+        <span class="confetti-piece" style="--x: 85%; --cc: #E6E6FA; --cx: 16px; --cr: 260deg; --cd: 6.5s; --cdl: 0.28s;"></span>
+        <span class="confetti-piece" style="--x: 92%; --cc: #FFD1DC; --cx: -22px; --cr: -300deg; --cd: 5.8s; --cdl: 0.38s;"></span>
+        <span class="confetti-piece" style="--x: 20%; --cc: #C94A6A; --cx: 24px; --cr: 290deg; --cd: 7.2s; --cdl: 0.68s;"></span>
+        <span class="confetti-piece" style="--x: 41%; --cc: #F6B756; --cx: -20px; --cr: -260deg; --cd: 6.2s; --cdl: 0.78s;"></span>
+        <span class="confetti-piece" style="--x: 62%; --cc: #D1F2EB; --cx: 22px; --cr: 300deg; --cd: 6.8s; --cdl: 0.62s;"></span>
+        <span class="confetti-piece" style="--x: 82%; --cc: #F6B756; --cx: -16px; --cr: -270deg; --cd: 6s; --cdl: 0.9s;"></span>
       </div>
 
       <header class="cake-header">
-        <h2 class="stage-heading">Make a wish, Dera</h2>
+        <h2 class="stage-heading">Make a wish, Sayang</h2>
         <p class="wish-status">
-          <span class="wish-default-msg">Ketuk setiap lilin untuk meniupnya, lalu lanjut ke suara &amp; foto</span>
-          <span class="wish-done-msg">Semua lilin padam — semoga setiap doa baikmu terkabul</span>
+          <span class="wish-default-msg">Ketuk setiap lilin untuk meniupnya</span>
+          <span class="wish-done-msg">Aamiin paling kencang buat doa tadi. Selamat ulang tahun</span>
         </p>
       </header>
 
@@ -2500,18 +2965,18 @@
           <span>Photobox</span>
         </button>
         <label for="stage-3" class="btn next-memories-btn">
-          <span class="label-locked">Tiup lilin dulu untuk lanjut</span>
-          <span class="label-unlocked">Lanjut ke suara &amp; foto</span>
+          <span class="label-locked">Next</span>
+          <span class="label-unlocked">Next</span>
         </label>
       </div>
     </section>
 
     <!-- ==========================================================
-         TAHAP 3: PESAN SUARA (PASTEL GLASS) & GALERI 25 FOTO HALUS
+         TAHAP 3: PESAN SUARA (3D FLIP) & GALERI 25 FOTO HALUS
          ========================================================== -->
     <section class="stage-panel panel-memories" aria-label="Rekaman suara dan galeri foto">
       <header class="memories-header">
-        <h2>I Love You Sayang.</h2>
+        <h2>I Love You.</h2>
         <span>Sentuh foto untuk melihat lebih dekat</span>
       </header>
 
@@ -2544,84 +3009,134 @@
         <label for="lb-25" class="floating-photo floating-photo--pink"><img src="assets/pict/25.jpeg" alt="Pertemuan pertama kita" loading="lazy"></label>
       </div>
 
-      <!-- Pemutar pesan suara pastel (tanpa bar pilihan rekaman) -->
-      <div class="center-voice-card glass-surface" id="voice-player">
-        <div class="vp-top">
-          <div class="vp-title">Pesan suara untuk Dera</div>
-          <div class="vp-meta">
-            <span class="vp-track-name" id="vp-track-name">Pembuka</span>
-            <span aria-hidden="true">·</span>
-            <span id="vp-track-count">1 / 6</span>
-          </div>
-        </div>
-
-        <!-- Equalizer waveform 11 bar -->
-        <div class="vp-waveform" aria-hidden="true">
-          <span class="vp-bar" style="--h-idle: 44%; --d: 0.92s; --dl: -0.10s;"></span>
-          <span class="vp-bar" style="--h-idle: 32%; --d: 0.78s; --dl: -0.35s;"></span>
-          <span class="vp-bar" style="--h-idle: 52%; --d: 1.04s; --dl: -0.55s;"></span>
-          <span class="vp-bar" style="--h-idle: 42%; --d: 0.84s; --dl: -0.22s;"></span>
-          <span class="vp-bar" style="--h-idle: 82%; --d: 0.72s; --dl: -0.45s;"></span>
-          <span class="vp-bar" style="--h-idle: 60%; --d: 0.96s; --dl: -0.18s;"></span>
-          <span class="vp-bar" style="--h-idle: 86%; --d: 0.80s; --dl: -0.62s;"></span>
-          <span class="vp-bar" style="--h-idle: 44%; --d: 0.90s; --dl: -0.30s;"></span>
-          <span class="vp-bar" style="--h-idle: 52%; --d: 1.02s; --dl: -0.48s;"></span>
-          <span class="vp-bar" style="--h-idle: 34%; --d: 0.76s; --dl: -0.14s;"></span>
-          <span class="vp-bar" style="--h-idle: 44%; --d: 0.88s; --dl: -0.40s;"></span>
-        </div>
-
-        <!-- Progress bar / scrubber + timestamp -->
-        <div class="vp-progress-block">
-          <div class="vp-seek-wrap" id="vp-seek-wrap">
-            <div class="vp-seek-track" aria-hidden="true">
-              <div class="vp-seek-fill" id="vp-seek-fill"></div>
+      <!-- Kartu 3D flip rahasia: double-click / double-tap area kosong kartu depan -->
+      <div class="voice-card-scene" id="voice-card-scene">
+        <div class="voice-card-inner">
+          <!-- SISI DEPAN: Pemutar pesan suara -->
+          <div class="card-face center-voice-card glass-surface" id="voice-player">
+            <div class="vp-top">
+              <div class="vp-title">Pesan suara untuk Dera</div>
+              <div class="vp-meta">
+                <span class="vp-track-name" id="vp-track-name">Pembuka</span>
+                <span aria-hidden="true">·</span>
+                <span id="vp-track-count">1 / 6</span>
+              </div>
             </div>
-            <input
-              type="range"
-              id="vp-seek"
-              class="vp-seek-input"
-              min="0"
-              max="1000"
-              step="1"
-              value="0"
-              aria-label="Atur posisi audio"
-            >
+
+            <!-- Equalizer waveform 11 bar -->
+            <div class="vp-waveform" aria-hidden="true">
+              <span class="vp-bar" style="--h-idle: 44%; --d: 0.92s; --dl: -0.10s;"></span>
+              <span class="vp-bar" style="--h-idle: 32%; --d: 0.78s; --dl: -0.35s;"></span>
+              <span class="vp-bar" style="--h-idle: 52%; --d: 1.04s; --dl: -0.55s;"></span>
+              <span class="vp-bar" style="--h-idle: 42%; --d: 0.84s; --dl: -0.22s;"></span>
+              <span class="vp-bar" style="--h-idle: 82%; --d: 0.72s; --dl: -0.45s;"></span>
+              <span class="vp-bar" style="--h-idle: 60%; --d: 0.96s; --dl: -0.18s;"></span>
+              <span class="vp-bar" style="--h-idle: 86%; --d: 0.80s; --dl: -0.62s;"></span>
+              <span class="vp-bar" style="--h-idle: 44%; --d: 0.90s; --dl: -0.30s;"></span>
+              <span class="vp-bar" style="--h-idle: 52%; --d: 1.02s; --dl: -0.48s;"></span>
+              <span class="vp-bar" style="--h-idle: 34%; --d: 0.76s; --dl: -0.14s;"></span>
+              <span class="vp-bar" style="--h-idle: 44%; --d: 0.88s; --dl: -0.40s;"></span>
+            </div>
+
+            <!-- Progress bar / scrubber + timestamp -->
+            <div class="vp-progress-block">
+              <div class="vp-seek-wrap" id="vp-seek-wrap">
+                <div class="vp-seek-track" aria-hidden="true">
+                  <div class="vp-seek-fill" id="vp-seek-fill"></div>
+                </div>
+                <input
+                  type="range"
+                  id="vp-seek"
+                  class="vp-seek-input"
+                  min="0"
+                  max="1000"
+                  step="1"
+                  value="0"
+                  aria-label="Atur posisi audio"
+                >
+              </div>
+              <div class="vp-times">
+                <span id="vp-current-time">00:00</span>
+                <span id="vp-duration">00:00</span>
+              </div>
+            </div>
+
+            <!-- Kontrol bulat: sebelumnya, putar/jeda, berikutnya -->
+            <div class="vp-controls">
+              <button type="button" class="vp-btn vp-btn-nav" id="vp-prev" aria-label="Rekaman sebelumnya">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <rect x="5.2" y="5.4" width="2.1" height="13.2" rx="1.05"/>
+                  <path d="M18.4 6.1v11.8c0 .74-.82 1.2-1.44.79L8.4 12.79a.94.94 0 0 1 0-1.58l8.56-5.9c.62-.41 1.44.05 1.44.79Z"/>
+                </svg>
+              </button>
+
+              <button type="button" class="vp-btn vp-btn-play" id="vp-play" aria-label="Putar rekaman">
+                <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5.8v12.4c0 .8.87 1.29 1.55.86l9.65-6.2a1.02 1.02 0 0 0 0-1.72L9.55 4.94A1.01 1.01 0 0 0 8 5.8Z"/>
+                </svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+                  <rect x="6.5" y="5" width="4" height="14" rx="1.4"/>
+                  <rect x="13.5" y="5" width="4" height="14" rx="1.4"/>
+                </svg>
+              </button>
+
+              <button type="button" class="vp-btn vp-btn-nav" id="vp-next" aria-label="Rekaman berikutnya">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M5.6 6.1v11.8c0 .74.82 1.2 1.44.79l8.56-5.9a.94.94 0 0 0 0-1.58L7.04 5.31C6.42 4.9 5.6 5.36 5.6 6.1Z"/>
+                  <rect x="16.7" y="5.4" width="2.1" height="13.2" rx="1.05"/>
+                </svg>
+              </button>
+            </div>
+
+            <p class="vp-error" id="vp-error" role="status" aria-live="polite">File audio gagal diputar.</p>
+            <audio id="vp-audio" preload="metadata"></audio>
           </div>
-          <div class="vp-times">
-            <span id="vp-current-time">00:00</span>
-            <span id="vp-duration">00:00</span>
+
+          <!-- SISI BELAKANG: Kotak hadiah rahasia -->
+          <div class="card-face gift-card-back glass-surface" id="gift-card-back">
+            <div class="gift-back-head">
+              <span class="gift-back-title">Hadiah kecil buat kamu</span>
+              <button type="button" class="gift-flip-back" id="gift-flip-back" aria-label="Balik kembali ke pemutar">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/>
+                  <path d="m11 6-6 6 6 6"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="gift-box-stage">
+              <span class="gift-glow" aria-hidden="true"></span>
+
+              <button type="button" class="gift-box-btn" id="gift-box-btn" aria-label="Buka kotak hadiah">
+                <span class="gift-shadow" aria-hidden="true"></span>
+                <span class="gift-base" aria-hidden="true">
+                  <span class="gift-ribbon-v"></span>
+                </span>
+                <span class="gift-lid" aria-hidden="true">
+                  <span class="gift-lid-ribbon"></span>
+                  <span class="gift-bow">
+                    <span class="gift-bow-knot"></span>
+                  </span>
+                </span>
+              </button>
+
+              <!-- Isi kotak hadiah (link dibungkus rapi) -->
+              <div class="gift-reveal" id="gift-reveal" aria-hidden="true">
+                <span class="gift-reveal-tag">Kado Spesial</span>
+                <p class="gift-reveal-title">Satu kejutan untuk Dera</p>
+                <p class="gift-reveal-sub">Ketuk tombol di bawah untuk membukanya</p>
+                <a
+                  href="https://drive.google.com/file/d/1jk6GK-mOLFLJgP2B9mbRfG55EGJNohCY/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary gift-open-link"
+                >Buka Hadiah</a>
+              </div>
+            </div>
+
+            <span class="gift-hint" id="gift-hint">Ketuk kotak untuk membuka</span>
           </div>
         </div>
-
-        <!-- Kontrol bulat: sebelumnya, putar/jeda, berikutnya -->
-        <div class="vp-controls">
-          <button type="button" class="vp-btn vp-btn-nav" id="vp-prev" aria-label="Rekaman sebelumnya">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <rect x="5.2" y="5.4" width="2.1" height="13.2" rx="1.05"/>
-              <path d="M18.4 6.1v11.8c0 .74-.82 1.2-1.44.79L8.4 12.79a.94.94 0 0 1 0-1.58l8.56-5.9c.62-.41 1.44.05 1.44.79Z"/>
-            </svg>
-          </button>
-
-          <button type="button" class="vp-btn vp-btn-play" id="vp-play" aria-label="Putar rekaman">
-            <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5.8v12.4c0 .8.87 1.29 1.55.86l9.65-6.2a1.02 1.02 0 0 0 0-1.72L9.55 4.94A1.01 1.01 0 0 0 8 5.8Z"/>
-            </svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-              <rect x="6.5" y="5" width="4" height="14" rx="1.4"/>
-              <rect x="13.5" y="5" width="4" height="14" rx="1.4"/>
-            </svg>
-          </button>
-
-          <button type="button" class="vp-btn vp-btn-nav" id="vp-next" aria-label="Rekaman berikutnya">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M5.6 6.1v11.8c0 .74.82 1.2 1.44.79l8.56-5.9a.94.94 0 0 0 0-1.58L7.04 5.31C6.42 4.9 5.6 5.36 5.6 6.1Z"/>
-              <rect x="16.7" y="5.4" width="2.1" height="13.2" rx="1.05"/>
-            </svg>
-          </button>
-        </div>
-
-        <p class="vp-error" id="vp-error" role="status" aria-live="polite">File audio gagal diputar.</p>
-        <audio id="vp-audio" preload="metadata"></audio>
       </div>
 
       <div class="memories-footer">
@@ -3243,6 +3758,8 @@
         ctx.arcTo(x + w, y + h, x + w - rr, y + h, rr);
         ctx.lineTo(x + rr, y + h);
         ctx.arcTo(x, y + h, x, y + h - rr, rr);
+        ctx.lineTo(x, y + rr);
+        ctx.arcTo(x, y, x + rr, y, rr);
         ctx.closePath();
       }
 
@@ -3499,13 +4016,20 @@
         if (!files.length) return;
         const total = slotCount();
         let added = 0;
-        for (let i = 0; i < files.length && i < total; i += 1) {
+        let nextIdx = 0;
+
+        for (let i = 0; i < files.length; i += 1) {
+          while (nextIdx < total && state.photos[nextIdx]) {
+            nextIdx += 1;
+          }
+          if (nextIdx >= total) break;
           try {
             const img = await loadFileToImage(files[i]);
             const off = saveFrameFromSource(img, false);
             if (off) {
-              setSlotPhoto(i, off);
+              setSlotPhoto(nextIdx, off);
               added += 1;
+              nextIdx += 1;
             }
           } catch {
             // Lewati file rusak
@@ -3761,16 +4285,16 @@
     })();
 
     /* ============================================================
-       PEMUTAR SUARA (GANTI REKAMAN HALUS TANPA RESET UI / LAYOUT)
+       PEMUTAR SUARA (WAVEFORM REAL-TIME VIA WEB AUDIO API)
        ============================================================ */
     (() => {
       const TRACKS = [
         { title: "Pembuka", src: "assets/voice/me.mp3" },
-        { title: "Rekaman 1", src: "assets/voice/1.mp3" },
-        { title: "Rekaman 2", src: "assets/voice/2.mp3" },
-        { title: "Rekaman 3", src: "assets/voice/3.mp3" },
-        { title: "Rekaman 4", src: "assets/voice/4.mp3" },
-        { title: "Rekaman 5", src: "assets/voice/5.mp3" }
+        { title: "Music I", src: "assets/voice/1.mp3" },
+        { title: "Music II", src: "assets/voice/2.mp3" },
+        { title: "Music III", src: "assets/voice/3.mp3" },
+        { title: "Music IV", src: "assets/voice/4.mp3" },
+        { title: "Music V", src: "assets/voice/5.mp3" }
       ];
 
       const card = document.getElementById("voice-player");
@@ -3792,10 +4316,154 @@
 
       if (!card || !audio) return;
 
+      const bars = Array.from(card.querySelectorAll(".vp-bar"));
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const IDLE_LEVELS = [0.44, 0.32, 0.52, 0.42, 0.82, 0.60, 0.86, 0.44, 0.52, 0.34, 0.44];
+      const BAR_BANDS = [
+        { start: 34, end: 52, gain: 1.85 },
+        { start: 22, end: 34, gain: 1.55 },
+        { start: 13, end: 22, gain: 1.32 },
+        { start: 8,  end: 13, gain: 1.18 },
+        { start: 4,  end: 8,  gain: 1.06 },
+        { start: 1,  end: 4,  gain: 0.96 },
+        { start: 4,  end: 8,  gain: 1.08 },
+        { start: 8,  end: 13, gain: 1.16 },
+        { start: 14, end: 23, gain: 1.34 },
+        { start: 23, end: 36, gain: 1.58 },
+        { start: 36, end: 56, gain: 1.90 }
+      ];
+
       let currentIndex = 0;
       let isSeeking = false;
       let switchingTrack = false;
       let loadToken = 0;
+
+      // State Web Audio API
+      let audioCtx = null;
+      let sourceNode = null;
+      let analyser = null;
+      let freqData = null;
+      let audioReactive = false;
+      let waveRaf = 0;
+      const barValues = IDLE_LEVELS.slice();
+
+      function applyBar(index, level) {
+        const bar = bars[index];
+        if (!bar) return;
+        const clamped = Math.max(0.12, Math.min(1, level));
+        bar.style.transform = `scaleY(${clamped.toFixed(3)})`;
+        bar.style.opacity = (0.58 + clamped * 0.42).toFixed(3);
+      }
+
+      function ensureAudioEngine() {
+        // Skip saat dibuka via file:// agar audio tidak terblokir CORS/origin
+        if (window.location.protocol === "file:" || reducedMotionQuery.matches) return;
+        if (audioCtx) {
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+          return;
+        }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+
+        try {
+          audioCtx = new AudioCtx();
+          sourceNode = audioCtx.createMediaElementSource(audio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.84;
+
+          sourceNode.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          audioReactive = true;
+          card.classList.add("is-audio-reactive");
+          bars.forEach((_, i) => applyBar(i, barValues[i]));
+          if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+        } catch {
+          audioReactive = false;
+        }
+      }
+
+      function waveFrame() {
+        waveRaf = 0;
+        if (!audioReactive || !analyser || !freqData) return;
+
+        const playing = !audio.paused && !audio.ended;
+        let stillMoving = playing;
+
+        if (playing) {
+          analyser.getByteFrequencyData(freqData);
+        }
+
+        let maxDiff = 0;
+        for (let i = 0; i < bars.length; i += 1) {
+          let target = IDLE_LEVELS[i] ?? 0.44;
+          if (playing) {
+            const band = BAR_BANDS[i] || BAR_BANDS[5];
+            let sum = 0;
+            let count = 0;
+            for (let b = band.start; b < band.end && b < freqData.length; b += 1) {
+              sum += freqData[b];
+              count += 1;
+            }
+            const avg = count ? sum / count : 0;
+            const cleaned = Math.max(0, (avg / 255 - 0.03) / 0.97) * band.gain;
+            const shaped = Math.min(1, Math.pow(cleaned, 0.92));
+            target = 0.14 + shaped * 0.86;
+          }
+
+          const prev = barValues[i];
+          const lerp = playing
+            ? (target > prev ? 0.26 : 0.09) // naik halus, turun lembut
+            : 0.06;
+          const next = prev + (target - prev) * lerp;
+          barValues[i] = next;
+          applyBar(i, next);
+
+          const diff = Math.abs(target - next);
+          if (diff > maxDiff) maxDiff = diff;
+        }
+
+        if (!playing && maxDiff < 0.004) {
+          for (let i = 0; i < bars.length; i += 1) {
+            barValues[i] = IDLE_LEVELS[i] ?? 0.44;
+            applyBar(i, barValues[i]);
+          }
+          stillMoving = false;
+        } else {
+          stillMoving = true;
+        }
+
+        if (stillMoving) {
+          waveRaf = requestAnimationFrame(waveFrame);
+        }
+      }
+
+      function startWaveLoop() {
+        if (!audioReactive || reducedMotionQuery.matches) return;
+        if (!waveRaf) {
+          waveRaf = requestAnimationFrame(waveFrame);
+        }
+      }
+
+      if (typeof reducedMotionQuery.addEventListener === "function") {
+        reducedMotionQuery.addEventListener("change", (e) => {
+          if (e.matches) {
+            if (waveRaf) {
+              cancelAnimationFrame(waveRaf);
+              waveRaf = 0;
+            }
+            card.classList.remove("is-audio-reactive");
+            bars.forEach((bar) => {
+              bar.style.transform = "";
+              bar.style.opacity = "";
+            });
+          } else if (audioReactive) {
+            card.classList.add("is-audio-reactive");
+            startWaveLoop();
+          }
+        });
+      }
 
       function formatTime(sec) {
         if (!Number.isFinite(sec) || sec < 0) return "00:00";
@@ -3823,6 +4491,7 @@
 
       function safePlay(token) {
         setError(false);
+        ensureAudioEngine();
         const promise = audio.play();
         if (promise && typeof promise.catch === "function") {
           promise.catch((err) => {
@@ -3916,11 +4585,13 @@
       audio.addEventListener("play", () => {
         switchingTrack = false;
         setPlayingUI(true);
+        startWaveLoop();
       });
 
       audio.addEventListener("pause", () => {
         if (switchingTrack) return;
         setPlayingUI(false);
+        startWaveLoop();
       });
 
       audio.addEventListener("loadedmetadata", () => {
@@ -3948,6 +4619,7 @@
           setProgress(0);
           audio.currentTime = 0;
           currentTimeEl.textContent = "00:00";
+          startWaveLoop();
         }
       });
 
@@ -3956,6 +4628,7 @@
         switchingTrack = false;
         setPlayingUI(false);
         setError(true);
+        startWaveLoop();
       });
 
       stageRadios.forEach((radio) => {
@@ -3972,11 +4645,68 @@
     })();
 
     /* ============================================================
+       FLIP KARTU RAHASIA & KOTAK HADIAH (TANPA PETUNJUK VISUAL)
+       ============================================================ */
+    (() => {
+      const scene = document.getElementById("voice-card-scene");
+      const frontCard = document.getElementById("voice-player");
+      const backCard = document.getElementById("gift-card-back");
+      const flipBackBtn = document.getElementById("gift-flip-back");
+      const giftBoxBtn = document.getElementById("gift-box-btn");
+      const giftReveal = document.getElementById("gift-reveal");
+
+      if (!scene || !frontCard || !backCard || !flipBackBtn || !giftBoxBtn || !giftReveal) return;
+
+      function isInteractiveTarget(target) {
+        return Boolean(target && target.closest("button, input, a, label"));
+      }
+
+      function flipToBack() {
+        scene.classList.add("is-flipped");
+      }
+
+      function flipToFront() {
+        scene.classList.remove("is-flipped");
+      }
+
+      // Desktop: double-click area kosong kartu depan
+      frontCard.addEventListener("dblclick", (e) => {
+        if (isInteractiveTarget(e.target)) return;
+        flipToBack();
+      });
+
+      // Mobile / touch: double-tap area kosong kartu depan
+      let lastTapTime = 0;
+      frontCard.addEventListener("touchend", (e) => {
+        if (isInteractiveTarget(e.target)) return;
+        const now = Date.now();
+        if (now - lastTapTime < 340) {
+          flipToBack();
+          lastTapTime = 0;
+        } else {
+          lastTapTime = now;
+        }
+      });
+
+      // Balik kembali ke pemutar
+      flipBackBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        flipToFront();
+      });
+
+      // Buka kotak hadiah dengan animasi smooth
+      giftBoxBtn.addEventListener("click", () => {
+        const isOpen = backCard.classList.toggle("is-gift-open");
+        giftReveal.setAttribute("aria-hidden", String(!isOpen));
+      });
+    })();
+
+    /* ============================================================
        ALIRAN FOTO HALUS (JALUR STREAMLINE, BEBAS TABRAKAN & RESET)
        ============================================================ */
     (() => {
       const field = document.getElementById("photo-field");
-      const card = document.getElementById("voice-player");
+      const card = document.getElementById("voice-card-scene");
       const stage3 = document.getElementById("stage-3");
       const lbNone = document.getElementById("lb-none");
       const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -4022,7 +4752,7 @@
         rot: 0,
         hoverAmt: 0,
         hovered: false,
-        swayFreq: 0.48 + (i % 5) * 0.08
+        swayFreq: 0.26 + (i % 5) * 0.045
       }));
 
       function smootherstep(u) {
@@ -4119,8 +4849,8 @@
           const innerOpenHalfGap = Math.max(22, Math.min(48, vw * 0.03));
           const maxCurve = Math.min(220, vw * 0.18);
 
-          const speedsLeft = [26, 33, 29];
-          const speedsRight = [31, 25, 34];
+          const speedsLeft = [13, 17, 15];
+          const speedsRight = [16, 12.5, 18];
 
           for (const side of [-1, 1]) {
             for (let k = 0; k < maxPerSide; k++) {
@@ -4168,7 +4898,7 @@
             side: -1,
             openX: centerX - openOffset,
             corridorX: leftCorridor,
-            baseSpeed: 26,
+            baseSpeed: 13,
             speedMul: 1,
             vGap: vGapBase,
             swayAmp: 4,
@@ -4180,7 +4910,7 @@
             side: 1,
             openX: centerX + openOffset,
             corridorX: rightCorridor,
-            baseSpeed: 29,
+            baseSpeed: 15,
             speedMul: 1,
             vGap: vGapBase,
             swayAmp: 4,
@@ -4199,20 +4929,20 @@
         const centerX = pathX + sway;
 
         const targetHover = item.hovered ? 1 : 0;
-        item.hoverAmt += (targetHover - item.hoverAmt) * (1 - Math.exp(-10 * dt));
+        item.hoverAmt += (targetHover - item.hoverAmt) * (1 - Math.exp(-4.5 * dt));
 
         const bypassScale = narrowMode ? (1 - 0.14 * t) : 1;
-        const scale = bypassScale + item.hoverAmt * 0.08;
+        const scale = bypassScale + item.hoverAmt * 0.06;
 
         let targetRot = item.baseRot;
         if (item.hasPrevX && dt > 0.001) {
           const vx = (centerX - item.prevX) / dt;
-          targetRot += Math.max(-7.5, Math.min(7.5, vx * 0.03));
+          targetRot += Math.max(-5.5, Math.min(5.5, vx * 0.022));
         }
         item.prevX = centerX;
         item.hasPrevX = true;
         targetRot *= (1 - item.hoverAmt);
-        item.rot += (targetRot - item.rot) * (1 - Math.exp(-6.5 * dt));
+        item.rot += (targetRot - item.rot) * (1 - Math.exp(-3.2 * dt));
 
         const x = centerX - item.w * 0.5;
         item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${item.y.toFixed(1)}px, 0) rotate(${item.rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
@@ -4338,7 +5068,7 @@
           const lane = lanes[i];
 
           const targetMul = lane.hoveredCount > 0 ? 0 : 1;
-          lane.speedMul += (targetMul - lane.speedMul) * (1 - Math.exp(-7.5 * dt));
+          lane.speedMul += (targetMul - lane.speedMul) * (1 - Math.exp(-3.0 * dt));
           const dy = lane.baseSpeed * lane.speedMul * dt;
 
           for (let j = 0; j < lane.active.length; j++) {
@@ -4444,6 +5174,23 @@
       if (stage3.checked) {
         requestAnimationFrame(startLoop);
       }
+    })();
+
+    /* ============================================================
+       RESET LILIN SAAT "NYALAKAN LILIN" DITEKAN
+       ============================================================ */
+    (() => {
+      const blowAll = document.getElementById("blow-all");
+      const candles = ["c1", "c2", "c3", "c4", "c5"].map((id) => document.getElementById(id));
+      if (!blowAll) return;
+
+      blowAll.addEventListener("change", () => {
+        if (!blowAll.checked) {
+          candles.forEach((c) => {
+            if (c) c.checked = false;
+          });
+        }
+      });
     })();
   </script>
 </body>
