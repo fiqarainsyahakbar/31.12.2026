@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- EDIT: Judul tab browser -->
   <title>31.12.2027</title>
-
-  <!-- Favicon hati SVG mandiri -->
   <link
     rel="icon"
     type="image/svg+xml"
@@ -14,44 +11,28 @@
   >
 
   <style>
-    /* ============================================================
-1. WARNA, TIPOGRAFI & TOKEN (EDIT DI SINI)
-       ============================================================ */
     :root {
-      /* Palet pastel utama */
       --color-cream: #FFFDF7;
       --color-pink: #FFD1DC;
       --color-lavender: #E6E6FA;
       --color-mint: #D1F2EB;
-
-      /* Warna teks dengan kontras tinggi (WCAG AA+) */
       --color-ink: #2C2126;
       --color-ink-soft: #56444D;
       --color-ink-muted: #6C5A63;
       --color-accent: #8E3B56;
-
-      /* Warna grafis pendukung */
       --color-berry: #C94A6A;
       --color-leaf: #5A9E86;
       --color-flame-outer: #F6B756;
       --color-flame-inner: #FFF6D6;
-
-      /* Token pemutar suara pastel */
       --vp-bar-top: #E89E54;
       --vp-bar-mid: #D45D7A;
       --vp-bar-bot: var(--color-accent);
       --vp-error: #9E2A47;
-
-      /* Garis tipis (hairline) */
       --color-border: rgba(44, 33, 38, 0.12);
       --color-border-strong: rgba(142, 59, 86, 0.36);
-
-      /* Font sistem murni (tanpa CDN) */
       --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
       --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-      /* Kurva gerak & radius (skala 4px) */
       --ease: cubic-bezier(0.2, 0, 0, 1);
       --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
       --radius-sm: 8px;
@@ -59,10 +40,6 @@
       --radius-lg: 16px;
       --radius-xl: 20px;
     }
-
-    /* ============================================================
-2. RESET & DASAR HALAMAN
-       ============================================================ */
     *,
     *::before,
     *::after {
@@ -82,14 +59,11 @@
       font-family: var(--font-sans);
       -webkit-text-size-adjust: 100%;
     }
-
     body {
       position: relative;
       display: flex;
       flex-direction: column;
     }
-
-    /* Input kontrol tersembunyi */
     .sr-control {
       position: absolute;
       width: 1px;
@@ -99,10 +73,6 @@
       white-space: nowrap;
       border: 0;
     }
-
-    /* ============================================================
-3. LATAR PASTEL & TEKSTUR KERTAS
-       ============================================================ */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -115,7 +85,6 @@
         radial-gradient(circle at 78% 84%, rgba(209, 242, 235, 0.72) 0%, transparent 46%),
         radial-gradient(circle at 18% 82%, rgba(255, 209, 220, 0.36) 0%, transparent 44%);
     }
-
     .ambient-bg::after {
       content: "";
       position: absolute;
@@ -123,10 +92,6 @@
       background-image: radial-gradient(rgba(44, 33, 38, 0.05) 1px, transparent 1px);
       background-size: 24px 24px;
     }
-
-    /* ============================================================
-4. MATERIAL KACA FROSTED PASTEL (5-LAYER OPTICAL GLASS)
-       ============================================================ */
     .glass-surface {
       isolation: isolate;
       background: linear-gradient(
@@ -187,10 +152,6 @@
         background: var(--color-cream);
       }
     }
-
-    /* ============================================================
-5. TOMBOL AKSI BERSAMA
-       ============================================================ */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -257,10 +218,6 @@
       padding: 0 14px;
       font-size: 0.8125rem;
     }
-
-    /* ============================================================
-6. KONTAINER UTAMA & TRANSISI ANTAR TAHAP
-       ============================================================ */
     .stage-wrap {
       position: relative;
       z-index: 2;
@@ -2629,7 +2586,6 @@
         visibility 0s;
     }
 
-    /* Lightbox hanya boleh tampil saat berada di tahap 3 */
     #stage-3:not(:checked) ~ .photo-lightbox {
       opacity: 0 !important;
       visibility: hidden !important;
@@ -2640,7 +2596,7 @@
       transition: opacity 420ms var(--ease-soft);
     }
     .center-voice-card.is-playing .vp-bar {
-      animation-duration: 1.9s; /* fallback saat mode file:// */
+      animation-duration: 1.9s;
     }
     .center-voice-card.is-audio-reactive .vp-bar {
       height: 100%;
@@ -2785,13 +2741,9 @@
   <div class="ambient-bg" aria-hidden="true"></div>
 
   <main class="stage-wrap">
-    <!-- ==========================================================
-         TAHAP 1: SURAT YANG BISA DIBUKA (AMPLOP 3D + ISI UCAPAN)
-         ========================================================== -->
     <section class="stage-panel panel-letter" aria-label="Surat ucapan ulang tahun">
       <div class="letter-intro">
-        <!-- EDIT: Tanggal ulang tahun -->
-        <h1 class="stage-heading">Untuk Dera</h1>
+        <h1 class="stage-heading">Untuk Dea Saskia Afani Ramlan</h1>
         <p class="stage-sub">Ketuk segel pada amplop untuk membuka isi suratnya</p>
       </div>
 
@@ -2800,7 +2752,7 @@
           <div class="env-liner"></div>
 
           <div class="env-peek" aria-hidden="true">
-            <span class="env-peek-title">Happy Birthday, Dera</span>
+            <span class="env-peek-title">Happy Birthday, Sayang</span>
             <span class="env-peek-line env-peek-line--short"></span>
             <span class="env-peek-line env-peek-line--mid"></span>
             <span class="env-peek-line"></span>
@@ -2824,7 +2776,6 @@
         </div>
       </label>
 
-      <!-- Lembar surat muncul setelah amplop dibuka -->
       <div class="letter-sheet-wrap">
         <article class="letter-sheet">
           <div class="sheet-ribbon" aria-hidden="true">
@@ -2840,7 +2791,6 @@
               <label for="env-open" class="stamp" style="cursor:pointer;">Tutup</label>
             </div>
 
-            <!-- EDIT: Isi lengkap ucapan -->
             <header>
               <h2 class="letter-title">Happy Birthday,</h2>
               <p class="letter-subtitle">Selamat ulang tahun yang ke-19 ya sayang</p>
@@ -2855,7 +2805,6 @@
               </p>
             </div>
 
-            <!-- EDIT: Penutup & nama pengirim -->
             <footer class="letter-signoff">
               <span class="letter-signoff-from">— Fiqar</span>
             </footer>
@@ -2868,9 +2817,6 @@
       </div>
     </section>
 
-    <!-- ==========================================================
-         TAHAP 2: KUE ULANG TAHUN INTERAKTIF (5 LILIN)
-         ========================================================== -->
     <section class="stage-panel panel-cake" aria-label="Kue ulang tahun interaktif">
       <div class="confetti-layer" aria-hidden="true">
         <span class="confetti-piece" style="--x: 6%; --cc: #FFD1DC; --cx: 18px; --cr: 260deg; --cd: 5.8s; --cdl: 0s;"></span>
@@ -3004,16 +2950,12 @@
       </div>
     </section>
 
-    <!-- ==========================================================
-         TAHAP 3: PESAN SUARA (3D FLIP) & GALERI 25 FOTO HALUS
-         ========================================================== -->
     <section class="stage-panel panel-memories" aria-label="Rekaman suara dan galeri foto">
       <header class="memories-header">
         <h2>I Love You.</h2>
         <span>Sentuh foto untuk melihat lebih dekat</span>
       </header>
 
-      <!-- EDIT: Daftar foto melayang (aliran jalur non-tabrakan dikelola JS) -->
       <div class="photo-field" id="photo-field">
         <label for="lb-1" class="floating-photo floating-photo--pink"><img src="assets/pict/1.jpg" alt="Kenangan 1" loading="lazy"></label>
         <label for="lb-2" class="floating-photo"><img src="assets/pict/2.jpg" alt="Kenangan 2" loading="lazy"></label>
@@ -3056,7 +2998,6 @@
               </div>
             </div>
 
-            <!-- Equalizer waveform 11 bar -->
             <div class="vp-waveform" aria-hidden="true">
               <span class="vp-bar" style="--h-idle: 44%; --d: 0.92s; --dl: -0.10s;"></span>
               <span class="vp-bar" style="--h-idle: 32%; --d: 0.78s; --dl: -0.35s;"></span>
@@ -3071,7 +3012,6 @@
               <span class="vp-bar" style="--h-idle: 44%; --d: 0.88s; --dl: -0.40s;"></span>
             </div>
 
-            <!-- Progress bar / scrubber + timestamp -->
             <div class="vp-progress-block">
               <div class="vp-seek-wrap" id="vp-seek-wrap">
                 <div class="vp-seek-track" aria-hidden="true">
@@ -3094,7 +3034,6 @@
               </div>
             </div>
 
-            <!-- Kontrol bulat: sebelumnya, putar/jeda, berikutnya -->
             <div class="vp-controls">
               <button type="button" class="vp-btn vp-btn-nav" id="vp-prev" aria-label="Rekaman sebelumnya">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -3125,7 +3064,6 @@
             <audio id="vp-audio" preload="metadata"></audio>
           </div>
 
-          <!-- SISI BELAKANG: Kotak hadiah rahasia -->
           <div class="card-face gift-card-back glass-surface" id="gift-card-back">
             <div class="gift-back-head">
               <span class="gift-back-title">Hadiah kecil buat kamu</span>
@@ -3153,7 +3091,6 @@
                 </span>
               </button>
 
-              <!-- Isi kotak hadiah (link dibungkus rapi) -->
               <div class="gift-reveal" id="gift-reveal" aria-hidden="true">
                 <span class="gift-reveal-tag">Kado Spesial</span>
                 <p class="gift-reveal-title">Satu kejutan untuk Dera</p>
@@ -3178,7 +3115,6 @@
     </section>
   </main>
 
-  <!-- Modal Kamera Photobox & Editor Tema (disembunyikan sementara) -->
   <div class="pb-overlay" id="pb-overlay" role="dialog" aria-modal="true" aria-labelledby="pb-dialog-title" hidden>
     <div class="pb-dialog glass-surface">
       <div class="pb-header">
@@ -3359,7 +3295,6 @@
     </div>
   </div>
 
-  <!-- Dialog sebelum membuka pesan suara & galeri -->
   <div class="voice-prompt-overlay" role="dialog" aria-modal="true" aria-label="Pesan suara">
     <div class="voice-prompt-box glass-surface">
       <p class="voice-prompt-text">mau dengerin suara ganteng aku?</p>
@@ -3370,7 +3305,6 @@
     </div>
   </div>
 
-  <!-- Lightbox foto 1 – 25 -->
   <div class="photo-lightbox" role="dialog" aria-modal="true" aria-label="Tampilan foto kenangan">
     <label for="lb-none" class="lightbox-backdrop" aria-label="Tutup foto"></label>
     <div class="lightbox-content">
@@ -3407,9 +3341,6 @@
   </div>
 
   <script>
-    /* ============================================================
-       KAMERA PHOTOBOX & EDITOR TEMA
-       ============================================================ */
     (() => {
       const openBtn = document.getElementById("open-photobox-btn");
       const overlay = document.getElementById("pb-overlay");
@@ -4065,7 +3996,6 @@
               nextIdx += 1;
             }
           } catch {
-            // Lewati file rusak
           }
         }
         if (added > 0) {
@@ -4370,8 +4300,6 @@
       let isSeeking = false;
       let switchingTrack = false;
       let loadToken = 0;
-
-      // State Web Audio API
       let audioCtx = null;
       let sourceNode = null;
       let analyser = null;
@@ -4389,7 +4317,6 @@
       }
 
       function ensureAudioEngine() {
-        // Skip saat dibuka via file:// agar audio tidak terblokir CORS/origin
         if (window.location.protocol === "file:" || reducedMotionQuery.matches) return;
         if (audioCtx) {
           if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
@@ -4447,7 +4374,7 @@
 
           const prev = barValues[i];
           const lerp = playing
-            ? (target > prev ? 0.26 : 0.09) // naik halus, turun lembut
+            ? (target > prev ? 0.26 : 0.09)
             : 0.06;
           const next = prev + (target - prev) * lerp;
           barValues[i] = next;
@@ -4677,9 +4604,6 @@
       loadTrack(0, false);
     })();
 
-    /* ============================================================
-       FLIP KARTU RAHASIA & KOTAK HADIAH (TANPA PETUNJUK VISUAL)
-       ============================================================ */
     (() => {
       const scene = document.getElementById("voice-card-scene");
       const frontCard = document.getElementById("voice-player");
@@ -4702,13 +4626,11 @@
         scene.classList.remove("is-flipped");
       }
 
-      // Desktop: double-click area kosong kartu depan
       frontCard.addEventListener("dblclick", (e) => {
         if (isInteractiveTarget(e.target)) return;
         flipToBack();
       });
 
-      // Mobile / touch: double-tap area kosong kartu depan
       let lastTapTime = 0;
       frontCard.addEventListener("touchend", (e) => {
         if (isInteractiveTarget(e.target)) return;
@@ -4721,22 +4643,17 @@
         }
       });
 
-      // Balik kembali ke pemutar
       flipBackBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         flipToFront();
       });
 
-      // Buka kotak hadiah dengan animasi smooth
       giftBoxBtn.addEventListener("click", () => {
         const isOpen = backCard.classList.toggle("is-gift-open");
         giftReveal.setAttribute("aria-hidden", String(!isOpen));
       });
     })();
 
-    /* ============================================================
-       ALIRAN FOTO HALUS (JALUR STREAMLINE, BEBAS TABRAKAN & RESET)
-       ============================================================ */
     (() => {
       const field = document.getElementById("photo-field");
       const card = document.getElementById("voice-card-scene");
@@ -5207,9 +5124,6 @@
       }
     })();
 
-    /* ============================================================
-       RESET LILIN SAAT "NYALAKAN LILIN" DITEKAN
-       ============================================================ */
     (() => {
       const blowAll = document.getElementById("blow-all");
       const candles = ["c1", "c2", "c3", "c4", "c5"].map((id) => document.getElementById(id));
